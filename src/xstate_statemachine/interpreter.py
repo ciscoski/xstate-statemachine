@@ -48,9 +48,8 @@ from .models import (
     InvokeDefinition,
     MachineNode,
     StateNode,
-    TContext,
-    TEvent,
 )
+from .types import TContext, TEvent
 from .task_manager import TaskManager
 
 # -----------------------------------------------------------------------------

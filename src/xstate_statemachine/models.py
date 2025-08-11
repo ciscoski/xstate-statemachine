@@ -35,10 +35,8 @@ from typing import (
     Dict,
     Generic,
     List,
-    Literal,
     Optional,
     Set,
-    TypeVar,
     Union,
 )
 
@@ -49,25 +47,13 @@ from .events import Event
 from .exceptions import InvalidConfigError, StateNotFoundError
 from .machine_logic import MachineLogic
 from .resolver import resolve_target_state
+from .types import TContext, TEvent, StateType
 
 # -----------------------------------------------------------------------------
 # 🪵 Logger Configuration
 # -----------------------------------------------------------------------------
 logger = logging.getLogger(__name__)
 
-# -----------------------------------------------------------------------------
-# 🧬 Type Variables & Generics
-# -----------------------------------------------------------------------------
-# Using TypeVars for TContext and TEvent allows for creating generic machine
-# definitions. This provides a foundation for full static type checking of a
-# machine's context and events, leading to more robust and self-documenting code.
-# -----------------------------------------------------------------------------
-
-TContext = TypeVar("TContext", bound=Dict[str, Any])
-TEvent = TypeVar("TEvent", bound=Dict[str, Any])
-
-# Define a specific type for state types for clarity and reuse.
-StateType = Literal["atomic", "compound", "parallel", "final"]
 
 
 # -----------------------------------------------------------------------------

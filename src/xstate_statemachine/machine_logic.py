@@ -43,6 +43,7 @@ from typing import (
 # 📥 Project-Specific Imports
 # -----------------------------------------------------------------------------
 from .events import Event
+from .types import TContext, TEvent
 
 # -----------------------------------------------------------------------------
 # 🪵 Logger Configuration
@@ -67,8 +68,6 @@ if TYPE_CHECKING:
 # They provide strong typing support for developers implementing machine logic.
 # -----------------------------------------------------------------------------
 
-TContext = TypeVar("TContext", bound=Dict[str, Any])
-TEvent = TypeVar("TEvent", bound=Dict[str, Any])
 
 # A blueprint for any action function. It receives the interpreter instance,
 # the mutable context, the triggering event, and its own definition.

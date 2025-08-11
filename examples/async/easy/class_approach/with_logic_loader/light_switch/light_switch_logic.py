@@ -12,12 +12,15 @@ import logging
 from typing import Any, Dict
 
 from src.xstate_statemachine import Interpreter, Event, ActionDefinition
+from src.xstate_statemachine.types import ContextBase
 
 # -----------------------------------------------------------------------------
 # 🪵 Logger Configuration
 # -----------------------------------------------------------------------------
 logger = logging.getLogger(__name__)
 
+class LightSwitchContext(ContextBase):
+    flips: int
 
 class LightSwitchLogic:
     """Encapsulates actions for a light switch state machine."""
@@ -25,7 +28,7 @@ class LightSwitchLogic:
     def increment_flips(  # noqa
         self,
         interpreter: Interpreter,  # noqa
-        context: Dict[str, Any],
+        context: LightSwitchContext,
         event: Event,  # noqa
         action_def: ActionDefinition,  # noqa
     ) -> None:

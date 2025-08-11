@@ -52,10 +52,9 @@ from .models import (
     InvokeDefinition,
     MachineNode,
     StateNode,
-    TContext,
-    TEvent,
     TransitionDefinition,
 )
+from .types import TContext, TEvent
 from .plugins import PluginBase
 from .resolver import resolve_target_state
 
